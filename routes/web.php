@@ -9,25 +9,29 @@ Route::get('/', function () {
 });
 
 Route::get('/jobs', function () {
-    return '<h1>Available Jobs</h1>';
+    return view('jobs.index');
+})->name('jobs');
+
+Route::get('/jobs/create', function () {
+    return view('jobs.create');
 })->name('jobs');
 
 
-Route::get('/test', function () {
-    // return response('<h1>Hello world!</h1>', 200)
-    //     ->header('Content-Type', 'text/html');
-    return response()->json(['name' => 'John Doe'])
-        ->cookie('name', 'John Doe');
-});
+// Route::get('/test', function () {
+//     // return response('<h1>Hello world!</h1>', 200)
+//     //     ->header('Content-Type', 'text/html');
+//     return response()->json(['name' => 'John Doe'])
+//         ->cookie('name', 'John Doe');
+// });
 
-Route::get('/download', function () {
-    return response()->download(public_path('favicon.ico'));
-});
+// Route::get('/download', function () {
+//     return response()->download(public_path('favicon.ico'));
+// });
 
-Route::get('/read-cookie', function (Request $request) {
-    $cookieValue = $request->cookie('name');
-    return response()->json(['cookie' => $cookieValue]);
-});
+// Route::get('/read-cookie', function (Request $request) {
+//     $cookieValue = $request->cookie('name');
+//     return response()->json(['cookie' => $cookieValue]);
+// });
 
 // Route::get('/test', function (Request $request) {
 //     return [
