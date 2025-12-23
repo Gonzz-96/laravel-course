@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 Route::get('/', function () {
     return view('welcome');
@@ -11,23 +12,40 @@ Route::get('/jobs', function () {
     return '<h1>Available Jobs</h1>';
 })->name('jobs');
 
-Route::get('/test', function (Request $request) {
-    return [
-        'method' => $request->method(),
-        'url' => $request->url(),
-        'path' => $request->path(),
-        'fullUrl' => $request->fullUrl(),
-        'ip' => $request->ip(),
-        'userAgent' => $request->userAgent(),
-        'headers' => $request->header(),
-    ];
+
+Route::get('/test', function () {
+    // return response('<h1>Hello world!</h1>', 200)
+    //     ->header('Content-Type', 'text/html');
+    return response()->json(['name' => 'John Doe'])
+        ->cookie('name', 'John Doe');
 });
 
-
-Route::get('/users', function (Request $request) {
-    // 'input' method works in both forms and query parameters
-    return $request->has('name');
+Route::get('/download', function () {
+    return response()->download(public_path('favicon.ico'));
 });
+
+Route::get('/read-cookie', function (Request $request) {
+    $cookieValue = $request->cookie('name');
+    return response()->json(['cookie' => $cookieValue]);
+});
+
+// Route::get('/test', function (Request $request) {
+//     return [
+//         'method' => $request->method(),
+//         'url' => $request->url(),
+//         'path' => $request->path(),
+//         'fullUrl' => $request->fullUrl(),
+//         'ip' => $request->ip(),
+//         'userAgent' => $request->userAgent(),
+//         'headers' => $request->header(),
+//     ];
+// });
+
+
+// Route::get('/users', function (Request $request) {
+//     // 'input' method works in both forms and query parameters
+//     return $request->has('name');
+// });
 
 // Route::get('/posts/{id}', function (string $id) {
 //     return 'Post ' . $id;
