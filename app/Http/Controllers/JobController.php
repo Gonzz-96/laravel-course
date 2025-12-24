@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class JobController extends Controller
 {
-    // 
+    // list all the resources
     public function index()
     {
         $title = 'Available Jobs';
@@ -23,5 +23,18 @@ class JobController extends Controller
     {
 
         return view('jobs.create');
+    }
+
+    // show single resource
+    public function show(string $id)
+    {
+        return "Showing Jobs $id";
+    }
+
+    public function store(Request $request)
+    {
+        $title = $request->input('title');
+        $description = $request->input('description');
+        return "Title: $title, description: $description";
     }
 }
