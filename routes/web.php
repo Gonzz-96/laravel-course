@@ -7,8 +7,9 @@ use App\Http\Controllers\JobController;
 use App\Http\Controllers\HomeController;
 
 Route::get('/', [HomeController::class, 'index']);
-Route::get('/jobs', [JobController::class, 'index']);
-Route::get('/jobs/create', [JobController::class, 'create']);
 
-Route::get('/jobs/{id}', [JobController::class, 'show']);
-Route::post('/jobs', [JobController::class, 'store']);
+// this just resolves the custom HTTP methods and maps
+// them with the controller perspective methods.
+// even when that happens, the controller can have more
+// methods as we want.
+Route::resource('jobs', JobController::class);
